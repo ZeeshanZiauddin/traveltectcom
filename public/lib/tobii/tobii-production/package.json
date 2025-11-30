@@ -1,0 +1,77 @@
+{
+  "name": "@midzer/tobii",
+  "version": "3.1.0",
+  "description": "An accessible, open-source lightbox with no dependencies.",
+  "main": "./dist/tobii.js",
+  "module": "./dist/tobii.module.js",
+  "umd:main": "./dist/tobii.umd.js",
+  "unpkg": "./dist/tobii.umd.js",
+  "source": "./src/js/index.js",
+  "exports": {
+    ".": {
+      "browser": "./dist/tobii.module.js",
+      "umd": "./dist/tobii.umd.js",
+      "import": "./dist/tobii.modern.js",
+      "require": "./dist/tobii.js"
+    },
+    "./package.json": "./package.json",
+    "./": "./"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "eslint": "9.39.1",
+    "microbundle": "^0.15.1",
+    "neostandard": "^0.12.2",
+    "rimraf": "4.4.1",
+    "sass": "^1.94.2",
+    "stylelint": "^16.26.0"
+  },
+  "browserslist": {
+    "browser": [
+      "last 2 versions",
+      "not <= 1%"
+    ],
+    "main": [
+      "last 2 versions",
+      "not <= 1%"
+    ]
+  },
+  "scripts": {
+    "build": "npm run distclean && npm run build:main && npm run build:browser",
+    "build:main": "cross-env BROWSERSLIST_ENV=main microbundle build --raw --no-compress --no-sourcemap --name Tobii",
+    "build:browser": "cross-env BROWSERSLIST_ENV=browser microbundle build --raw -f iife src/js/browser.js -o dist/tobii.min.js --no-sourcemap --name Tobii",
+    "postbuild:browser": "node add-banner.js",
+    "distclean": "rimraf dist",
+    "clean": "rimraf dist && rimraf node_modules",
+    "dev": "microbundle watch --raw --format cjs",
+    "dev-modern": "microbundle watch --raw --format esm",
+    "lint": "eslint src",
+    "test": "npm run lint"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git://github.com/midzer/tobii.git"
+  },
+  "files": [
+    "src",
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "lightbox",
+    "accessible",
+    "a11y",
+    "javascript",
+    "vanilla",
+    "scss",
+    "css"
+  ],
+  "author": "midzer",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/midzer/tobii/issues"
+  },
+  "homepage": "https://midzer.github.io/tobii/demo/"
+}
